@@ -37,6 +37,5 @@ WT.scene('18', {
     L.pop(S, '#c191', S.word('環境', 0), '「適合的環境」卡浮上', 1.12);
     S.to('#pl191', { opacity: 1, scale: 1, duration: .4, ease: 'back.out(2)' }, S.word('照護方式', 0, -.2));
     L.pop(S, '#c192', S.word('照護方式'), '「照護方式」卡浮上', 1.26);
-    L.ding(S, S.wordEnd('照護方式'), '三塊拼齊');
   },
 });
