@@ -1,3 +1,5 @@
+> **已完成（v22）**：製作人提供最終逐字稿與錄音（audio/elevenlabs-anna-su-footage-v2.mp3），已套用到幕 44；下面的旁白是當時的草稿，以 draft-part5.json 為準。
+
 # 幕 44（真實畫面）改版：等製作人確認稿子、重錄
 
 製作人在 2026-12 選定**版本 B**。真實畫面（`src/video/assets/footage/footage.json`，41.5 秒）維持原樣，只改旁白和左邊字卡。
