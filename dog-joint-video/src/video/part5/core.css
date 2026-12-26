@@ -27,3 +27,7 @@
 body.layer-base #S9,body.layer-base #chrome,body.layer-base #caption{display:none}
 html:has(body.layer-top),body.layer-top{background:transparent}
 body.layer-top img.scene,body.layer-top #S8{display:none}
+
+/* 幕 44 卡 3 右邊的下一集預告 */
+#nx8{position:absolute;left:760px;top:830px;padding:10px 22px;border-radius:999px;background:#FDE6D5;color:#E2620E;font-size:24px;font-weight:700;white-space:nowrap;transform-origin:left center}
+#nx8 b{font-weight:900}

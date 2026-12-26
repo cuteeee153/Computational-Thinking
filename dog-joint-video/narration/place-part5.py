@@ -21,7 +21,9 @@ for l in tl['lines']:
     l['t0'], l['t1'] = l['phrases'][0]['t0'], l['phrases'][-1]['t1']
 tl['placedAt'] = P; tl['length'] = cfg['length']; tl['lead'] = cfg['lead']
 json.dump(tl, open(f'{here}/audio-part5/timeline-placed.json', 'w'), ensure_ascii=False, indent=1)
+end = cfg.get('designEnd', cfg['start'] + cfg['length'])   # 幕 44 的設計時間寫到 end；start＋length 之後壓成 0 秒，收尾幕從 end 開始
 warp['anchors'] = [a for a in warp['anchors'] if a[0] < cfg['start']] + [[cfg['start'], P]]
+if end > cfg['start'] + cfg['length'] + 1e-6: warp['anchors'] += [[cfg['start'] + cfg['length'], P + cfg['length']], [end, P + cfg['length']]]
 json.dump(warp, open(wp, 'w'), ensure_ascii=False, indent=1)
 o = wave.open(out, 'wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(sr); o.writeframes(np.repeat(y[:, None], 2, axis=1).tobytes()); o.close()
 print(f'真實畫面：從成片 {P:.3f} 秒開始，長 {cfg["length"]} 秒（設計時間 {cfg["start"]}–{cfg["start"] + cfg["length"]}）')

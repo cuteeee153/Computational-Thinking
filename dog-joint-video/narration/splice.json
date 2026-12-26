@@ -127,6 +127,29 @@
     59.72,
     "拿掉多出來的「來」"
    ]
+  ],
+  "audio/spliced-footage-v2.mp3": [
+   [
+    "audio/elevenlabs-anna-su-footage-v2.mp3",
+    0,
+    35.45,
+    "到「開始讓牠吃關節保健食品。」之後的停頓"
+   ],
+   [
+    "audio/elevenlabs-anna-su-footage-v2-insert.mp3",
+    0,
+    4.1,
+    "補錄：下一支影片也會教大家怎麼看關節保健食品。"
+   ],
+   {
+    "silence": 0.45
+   },
+   [
+    "audio/elevenlabs-anna-su-footage-v2.mp3",
+    35.8,
+    49.0,
+    "從「記得，」到結尾"
+   ]
   ]
  }
 }
