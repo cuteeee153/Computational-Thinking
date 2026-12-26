@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 影片封面：原圖 cover-original.png（1280×720）＋橘色標題下方的三顆「X 歲？」浮標（樣式同影片幕 09）。輸出：node build-cover.mjs → cover.png -->
+<style>
+:root{--or:#E2620E;--line:#EDE3D6}
+body{margin:0;width:1280px;height:720px;position:relative;overflow:hidden;font-family:'Noto Sans TC',sans-serif;color:#231B15}
+img{position:absolute;left:0;top:0;width:1280px;height:720px}
+.chip{position:absolute;display:inline-flex;align-items:baseline;gap:6px;padding:14px 32px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:34px;font-weight:500;box-shadow:0 22px 36px -18px rgba(107,74,42,.5)}
+.chip b{font-family:'Bricolage Grotesque';font-weight:800;font-size:66px;color:var(--or);line-height:1}
+</style></head><body>
+<img src="cover-original.png">
+<div class="chip" style="left:56px;top:470px;transform:rotate(-4deg)"><b>7</b>歲？</div>
+<div class="chip" style="left:268px;top:548px;transform:rotate(2deg)"><b>5</b>歲？</div>
+<div class="chip" style="left:478px;top:462px;transform:rotate(-2deg)"><b>3</b>歲？</div>
+</body></html>
