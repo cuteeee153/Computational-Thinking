@@ -1,0 +1,68 @@
+{
+ "_說明": "直式短片（9:16、1080×1920，YouTube Shorts／IG Reels），宣傳第一集長片。沒有片頭；最後一幕是品牌 logo＋slogan。text 必須和要錄的旁白一字不差（標點可以不同）。格式見 ../../SERIES.md。",
+ "title": "直式短片｜Pocky 突然慘叫：狗狗關節保養幾歲開始？",
+ "format": "vertical",
+ "speed": 1.5,
+ "rate": 7.27,
+ "commaGap": 0.2,
+ "stopGap": 0.46,
+ "defaults": {
+  "pre": 0.3,
+  "post": 0.4
+ },
+ "scenes": [
+  {
+   "id": "01",
+   "group": "開頭：真實畫面",
+   "title": "Pocky 突然慘叫",
+   "music": "hook",
+   "pre": 0.2,
+   "footage": {
+    "seconds": 5,
+    "orient": "portrait",
+    "shot": "Pocky 在草地上奔跑（目前先用第一集的畫面，畫質較低；請提供手機原檔或重拍一段直拍奔跑）"
+   },
+   "text": "Pocky最近跑一跑會突然慘叫一聲，後腳不敢踩地，這讓我開始研究，"
+  },
+  {
+   "id": "02",
+   "group": "解說",
+   "title": "到底幾歲開始？",
+   "music": "core",
+   "text": "狗狗關節保養，到底該從什麼時候開始？是7歲？5歲？還是3歲？"
+  },
+  {
+   "id": "03",
+   "title": "不是看年齡，看兩件事",
+   "text": "國際研究指出其實不是看年齡，而是看兩件事：一、有沒有風險因子，|二、有沒有出現徵兆。"
+  },
+  {
+   "id": "04",
+   "group": "Pocky 的案例：真實畫面",
+   "title": "先看獸醫，再吃保健食品",
+   "music": "light",
+   "footage": {
+    "seconds": 9,
+    "orient": "portrait",
+    "shot": "直拍 3 段各約 3 秒：帶 Pocky 到獸醫院（候診或看診）、獸醫摸後腳或看 X 光、餵 Pocky 吃保健食品"
+   },
+   "text": "像我家這樣出現徵兆，第一步就是先帶去看獸醫，檢查後發現髖關節已經磨損，才依照建議開始吃保健食品。"
+  },
+  {
+   "id": "05",
+   "group": "結尾",
+   "title": "看完整影片",
+   "music": "step",
+   "text": "你家狗狗該不該開始保養？完整的三步驟判斷，看這支影片。"
+  },
+  {
+   "id": "06",
+   "title": "品牌 logo＋slogan",
+   "minLength": 2.6,
+   "pre": 0,
+   "post": 0,
+   "text": ""
+  }
+ ],
+ "board": "https://claude.ai/artifact/JgjRVJfa6kAiYikg31MVBm"
+}
