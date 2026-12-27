@@ -2,8 +2,8 @@
 const TWO = [['一、', '有沒有風險因子'], ['二、', '有沒有出現徵兆']];
 WT.scene('03', {
   enter: 'fade',
-  visuals: ['小標：「國際研究指出」', '大標：「不是看年齡」（「年齡」被橘色粗線劃掉）／「而是看兩件事」（橘）', '兩張白色卡片：「1 有沒有風險因子」「2 有沒有出現徵兆」'],
-  mount: () => `<div class="e3"><div class="eyebrow" id="e3" data-text="國際研究指出"></div></div>
+  visuals: ['小標：「美國動物醫院協會的指引指出」', '大標：「不是看年齡」（「年齡」被橘色粗線劃掉）／「而是看兩件事」（橘）', '兩張白色卡片：「1 有沒有風險因子」「2 有沒有出現徵兆」'],
+  mount: () => `<div class="e3"><div class="eyebrow" id="e3" data-text="美國動物醫院協會的指引指出"></div></div>
     <div class="h h3"><span class="ln"><span id="h31">不是看<span class="strike">年齡<i id="x3"></i></span></span></span><span class="ln"><span id="h32" class="o">而是看兩件事</span></span></div>` +
     TWO.map(([, t], k) => `<div class="two card" id="t${k}" style="top:${760 + k * 230}px"><div class="nb" id="tn${k}">${k + 1}</div><b>${t}</b></div>`).join(''),
   init() { gsap.set(['#h31', '#h32'], { yPercent: 110 }); gsap.set('#x3', { scaleX: 0 }); gsap.set('.two', { opacity: 0, y: 50 }); },

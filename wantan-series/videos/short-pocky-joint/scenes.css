@@ -25,6 +25,7 @@ html,body{width:1080px;height:1920px}
 
 /* 幕 03：不是看年齡，看兩件事 */
 .e3{position:absolute;left:60px;top:250px}
+.e3 .eyebrow{letter-spacing:.08em}
 .h3{position:absolute;left:60px;top:310px;font-size:100px}
 .strike{position:relative;display:inline-block}
 .strike i{position:absolute;left:-6px;right:-6px;top:52%;height:14px;border-radius:7px;background:var(--or-b);transform-origin:0 50%}
@@ -57,3 +58,10 @@ html,body{width:1080px;height:1920px}
 .eyebrow{font-size:36px;height:50px}
 .down{display:flex;align-items:center;gap:14px}
 .down .ar5{display:inline-block;font-size:56px;line-height:1}
+/* 幕 04（動畫版）：Pocky 的案例 */
+.q4{position:absolute;left:60px;top:300px;font-size:100px}
+.dog4{position:absolute;left:650px;top:405px;width:250px}
+.ring4{position:absolute;left:28%;top:52%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:7px solid var(--or-b);box-shadow:0 0 30px rgba(249,115,22,.6)}
+.arr4{position:absolute;left:150px;font-size:56px;font-weight:900;color:var(--or);line-height:64px}
+/* 幕 06：slogan 兩行 */
+.brand6 .sl{text-align:center;line-height:1.45}
