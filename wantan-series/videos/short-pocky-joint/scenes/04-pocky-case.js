@@ -6,8 +6,8 @@ WT.scene('04', {
   visuals: ['大標：「像 Pocky 這樣」（黑）／「出現徵兆」（橘）', '右上：黑柴插畫（側站），後腳有一圈橘色光圈在閃', '三張步驟卡由上往下排，中間有向下箭頭：「第一步｜先看獸醫」→「檢查｜髖關節已經磨損」→「依建議｜吃保健食品」'],
   mount: () => `<div class="h q4"><span class="ln"><span id="h41">像 Pocky 這樣</span></span><span class="ln"><span id="h42" class="o">出現徵兆</span></span></div>
     <div class="dog4" id="dog4">${WT.dog('stand-side')}<i class="ring4" id="rg4"></i></div>` +
-    STEPS.map(([, k, t], i) => `<div class="st card" id="s${i}" style="top:${720 + i * 200}px"><span class="k4">${k}</span><b>${t}</b></div>` +
-      (i < 2 ? `<div class="arr4" id="ar${i}" style="top:${720 + i * 200 + 136}px">↓</div>` : '')).join(''),
+    STEPS.map(([, k, t], i) => `<div class="st card" id="s${i}" style="top:${450 + i * 190}px"><span class="k4">${k}</span><b>${t}</b></div>` +
+      (i < 2 ? `<div class="arr4" id="ar${i}" style="top:${450 + i * 190 + 128}px">↓</div>` : '')).join(''),
   init() {
     gsap.set(['#h41', '#h42'], { yPercent: 110 });
     gsap.set('#dog4', { opacity: 0, x: 60 }); gsap.set('#rg4', { scale: 0, opacity: 0 });

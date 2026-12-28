@@ -6,7 +6,7 @@ WT.scene('06', {
   mount: () => `<div class="brand6"><i id="lg6"><img src="brand/wantan-logo.svg" alt=""></i><b id="nm6">汪探<span class="sep">｜</span>WanTan</b><div class="sl" id="sl6">${SLOGAN.join('<br>')}</div></div>`,
   init() { gsap.set('#lg6', { scale: .6, opacity: 0 }); gsap.set(['#nm6', '#sl6'], { opacity: 0, y: 24 }); },
   animate(S) {
-    S.to('#logo', { opacity: 0, duration: .3 }, S.start);
+    S.to(['#logo', '#capband'], { opacity: 0, duration: .3 }, S.start);   // 品牌幕：左上頻道名稱和字幕帶淡出
     S.to('#lg6', { scale: 1, opacity: 1, duration: .8, ease: 'back.out(1.8)' }, S.start + .15, 'logo 彈出');
     S.sfx(S.start + .15, 'boing', 'logo：小彈簧');
     S.to('#nm6', { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, S.start + .5, '頻道名稱浮上');

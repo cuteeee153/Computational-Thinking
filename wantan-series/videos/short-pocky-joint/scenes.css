@@ -1,67 +1,66 @@
-/* 直式短片（1080×1920）：覆蓋 core.css 的橫式尺寸。
-   安全區：上方約 200px、下方約 480px、右側約 160px 會被 Shorts／Reels 的按鈕和說明蓋住，重要內容放在 x 60–900、y 220–1420。 */
-html,body{width:1080px;height:1920px}
-#stage{width:1080px;height:1920px}
-.scene{background:radial-gradient(900px 900px at 70% 18%,#FCF7F0 0,transparent 70%),var(--bg)}
-.logo{left:60px;top:96px;font-size:30px;padding:8px 22px 8px 8px;border-radius:999px;background:rgba(255,246,234,.94);box-shadow:0 10px 30px -14px rgba(35,27,21,.45)}
-/* 字幕：放在畫面中下（約 70% 高度），避開下方說明文字 */
-#caption{bottom:auto;top:1330px;font-size:50px;padding:12px 32px;border-radius:18px}
-/* 真實畫面鋪滿 */
-.vframe{left:0;top:0;width:1080px;height:1920px;border-radius:0;box-shadow:none}
-.vframe .todo{border:none;background:repeating-linear-gradient(135deg,#EFE5D8 0 40px,#E9DED0 40px 80px);gap:26px;padding:80px}
-.vframe .todo b{font-size:64px}
-.vframe .todo span{font-size:38px}
-.shade{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(rgba(35,27,21,.72),rgba(35,27,21,0));pointer-events:none}
+/* 直式短片（1080×1920，FB／IG／Shorts）：
+   動態牆會從中間裁成 4:5（1080×1350，上下各切 285px），所以所有內容都放在中間 4:5 區：
+     y 285–1395：畫面（每一幕的 <section>，1080×1110）
+     y 1395–1635：深色字幕帶（上緣橘線、大白字）
+   上下 285px 是深色底，Reels／Shorts 全螢幕時和 App 的黑色介面融在一起。 */
+html,body{width:1080px;height:1920px;background:#17110D}
+#stage{width:1080px;height:1920px;background:#17110D}
+.scene{inset:auto;left:0;top:285px;width:1080px;height:1110px;overflow:hidden;background:radial-gradient(800px 700px at 70% 15%,#FCF7F0 0,transparent 70%),var(--bg)}
+.logo{left:36px;top:305px;font-size:26px;gap:10px;padding:6px 20px 6px 6px;border-radius:999px;background:rgba(255,246,234,.94);box-shadow:0 10px 30px -14px rgba(35,27,21,.45)}
+.logo i{width:50px;height:50px}.logo i img{width:42px}
+/* 字幕帶 */
+#capband{position:absolute;left:0;top:1395px;width:1080px;height:240px;background:#231B15;border-top:8px solid var(--or-b);z-index:58}
+#caption{left:50%;top:1519px;bottom:auto;transform:translate(-50%,-50%);background:none;padding:0;font-size:60px;font-weight:900;letter-spacing:.02em;color:#FFF8EF;z-index:60}
+.eyebrow{font-size:32px;height:46px}
+/* 真實畫面鋪滿畫面區 */
+.vframe{left:0;top:0;width:1080px;height:1110px;border-radius:0;box-shadow:none}
+.vframe .todo{border:none;background:repeating-linear-gradient(135deg,#EFE5D8 0 40px,#E9DED0 40px 80px);gap:22px;padding:80px}
+.vframe .todo b{font-size:60px}
+.vframe .todo span{font-size:36px}
+.shade{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(35,27,21,.72),rgba(35,27,21,0));pointer-events:none}
 
 /* 幕 01：開頭大字 */
-.hook{position:absolute;left:60px;top:250px;color:#FFF8EF;font-size:118px;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.hook{position:absolute;left:60px;top:120px;color:#FFF8EF;font-size:110px;text-shadow:0 6px 30px rgba(0,0,0,.35)}
 .hook .o{color:#FF9A4D}
-.hpill{position:absolute;left:60px;top:590px;padding:16px 34px;border-radius:999px;background:var(--or-b);color:#fff;font-size:52px;font-weight:900;letter-spacing:-.02em;box-shadow:0 20px 40px -18px rgba(0,0,0,.5)}
+.hpill{position:absolute;left:60px;top:420px;padding:14px 32px;border-radius:999px;background:var(--or-b);color:#fff;font-size:50px;font-weight:900;letter-spacing:-.02em;box-shadow:0 20px 40px -18px rgba(0,0,0,.5)}
 
 /* 幕 02：幾歲開始 */
-.q2{position:absolute;left:60px;top:300px;font-size:104px}
-.vchip{position:absolute;display:inline-flex;align-items:baseline;gap:10px;padding:26px 54px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:60px;font-weight:500;box-shadow:0 34px 60px -26px rgba(107,74,42,.5)}
-.vchip b{font-family:'Bricolage Grotesque';font-weight:800;font-size:120px;color:var(--or);line-height:1}
+.q2{position:absolute;left:60px;top:120px;font-size:96px}
+.vchip{position:absolute;display:inline-flex;align-items:baseline;gap:10px;padding:22px 50px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:56px;font-weight:500;box-shadow:0 34px 60px -26px rgba(107,74,42,.5)}
+.vchip b{font-family:'Bricolage Grotesque';font-weight:800;font-size:110px;color:var(--or);line-height:1}
 
 /* 幕 03：不是看年齡，看兩件事 */
-.e3{position:absolute;left:60px;top:250px}
+.e3{position:absolute;left:60px;top:115px}
 .e3 .eyebrow{letter-spacing:.08em}
-.h3{position:absolute;left:60px;top:310px;font-size:100px}
+.h3{position:absolute;left:60px;top:170px;font-size:96px}
 .strike{position:relative;display:inline-block}
 .strike i{position:absolute;left:-6px;right:-6px;top:52%;height:14px;border-radius:7px;background:var(--or-b);transform-origin:0 50%}
-.two{position:absolute;left:60px;width:840px;padding:40px 44px;border-radius:34px;display:flex;gap:30px;align-items:center}
-.two .nb{flex:none;width:96px;height:96px;border-radius:50%;background:#EADFD1;color:#8F8377;display:flex;align-items:center;justify-content:center;font:700 48px 'Space Mono',monospace}
+.two{position:absolute;left:60px;width:960px;padding:36px 44px;border-radius:34px;display:flex;gap:30px;align-items:center}
+.two .nb{flex:none;width:92px;height:92px;border-radius:50%;background:#EADFD1;color:#8F8377;display:flex;align-items:center;justify-content:center;font:700 46px 'Space Mono',monospace}
 .two b{font-size:62px;font-weight:900;letter-spacing:-.03em}
 
-/* 幕 04：案例步驟（疊在真實畫面上） */
-.st{position:absolute;left:60px;width:840px;padding:28px 36px;border-radius:30px;display:flex;gap:26px;align-items:center;background:rgba(255,251,246,.96)}
+/* 幕 04：Pocky 的案例 */
+.q4{position:absolute;left:60px;top:120px;font-size:96px}
+.dog4{position:absolute;left:720px;top:170px;width:260px}
+.ring4{position:absolute;left:28%;top:52%;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;border:7px solid var(--or-b);box-shadow:0 0 30px rgba(249,115,22,.6)}
+.st{position:absolute;left:60px;width:960px;padding:26px 36px;border-radius:30px;display:flex;gap:26px;align-items:center;background:rgba(255,251,246,.96)}
 .st .k4{flex:none;padding:10px 20px;border-radius:16px;background:#FDE6D5;color:#B4470A;font-size:34px;font-weight:900;white-space:nowrap}
-.st b{font-size:52px;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+.st b{font-size:54px;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
 .st b em{font-style:normal;color:var(--or)}
+.arr4{position:absolute;left:150px;font-size:50px;font-weight:900;color:var(--or);line-height:56px}
 
 /* 幕 05：看完整影片 */
-.q5{position:absolute;left:60px;top:260px;font-size:92px}
-.thumb{position:absolute;left:60px;top:620px;width:900px;height:506px;border-radius:30px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(107,74,42,.6),0 0 0 1px rgba(107,74,42,.08)}
+.q5{position:absolute;left:60px;top:110px;font-size:88px}
+.thumb{position:absolute;left:60px;top:335px;width:900px;height:506px;border-radius:30px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(107,74,42,.6),0 0 0 1px rgba(107,74,42,.08)}
 .thumb img{width:100%;height:100%;display:block}
 .thumb .play{position:absolute;right:28px;bottom:28px;width:120px;height:120px;border-radius:50%;background:rgba(226,98,14,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px -10px rgba(0,0,0,.4)}
-.thumb .play:after{content:'';margin-left:12px;border-style:solid;border-width:27px 0 27px 44px;border-color:transparent transparent transparent #fff}
-.cta{position:absolute;left:60px;top:1170px;padding:22px 40px;border-radius:24px;background:var(--or-b);color:#fff;font-size:54px;font-weight:900;letter-spacing:-.02em;box-shadow:0 24px 50px -20px rgba(226,98,14,.7)}
-.down{position:absolute;left:96px;top:1480px;font-size:40px;font-weight:900;color:var(--or)}
+.thumb .play:after{content:'';margin-left:10px;border-style:solid;border-width:27px 0 27px 44px;border-color:transparent transparent transparent #fff}
+.cta{position:absolute;left:60px;top:885px;white-space:nowrap;padding:18px 36px;border-radius:24px;background:var(--or-b);color:#fff;font-size:46px;font-weight:900;letter-spacing:-.02em;box-shadow:0 24px 50px -20px rgba(226,98,14,.7)}
 
 /* 幕 06：品牌 logo＋slogan */
-.brand6{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding-bottom:180px}
-.brand6 i{width:300px;height:300px;border-radius:50%;background:#FFF6EA;box-shadow:0 0 0 2px rgba(107,74,42,.14),0 50px 90px -40px rgba(107,74,42,.5);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.brand6 i img{width:252px;height:auto;margin-top:8px}
-.brand6 b{font-size:96px;font-weight:900;letter-spacing:-.03em}
+.brand6{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.brand6 i{width:270px;height:270px;border-radius:50%;background:#FFF6EA;box-shadow:0 0 0 2px rgba(107,74,42,.14),0 50px 90px -40px rgba(107,74,42,.5);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.brand6 i img{width:226px;height:auto;margin-top:8px}
+.brand6 b{font-size:92px;font-weight:900;letter-spacing:-.03em}
 .brand6 b .sep{font-weight:400;opacity:.4;margin:0 -.1em}
-.brand6 .sl{font-size:52px;font-weight:700;color:var(--or);letter-spacing:.02em}
-.eyebrow{font-size:36px;height:50px}
-.down{display:flex;align-items:center;gap:14px}
-.down .ar5{display:inline-block;font-size:56px;line-height:1}
-/* 幕 04（動畫版）：Pocky 的案例 */
-.q4{position:absolute;left:60px;top:300px;font-size:100px}
-.dog4{position:absolute;left:650px;top:405px;width:250px}
-.ring4{position:absolute;left:28%;top:52%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:7px solid var(--or-b);box-shadow:0 0 30px rgba(249,115,22,.6)}
-.arr4{position:absolute;left:150px;font-size:56px;font-weight:900;color:var(--or);line-height:64px}
-/* 幕 06：slogan 兩行 */
-.brand6 .sl{text-align:center;line-height:1.45}
+.brand6 .sl{font-size:50px;font-weight:700;color:var(--or);letter-spacing:.02em;text-align:center;line-height:1.45}

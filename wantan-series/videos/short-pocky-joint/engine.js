@@ -134,6 +134,7 @@
         (typeof it.into === 'string' ? document.querySelector(it.into) : it.into).insertAdjacentHTML(it.at || 'beforeend', it.html);
     }
     for (const x of list) x.def.assets && x.def.assets(x.S);
+    stage.insertAdjacentHTML('beforeend', '<div id="capband"></div>');   // 直式短片：字幕帶（樣式在 scenes.css）
     capEl = document.createElement('div'); capEl.id = 'caption'; stage.appendChild(capEl);
 
     // 2. 進出場：每一幕在下一個「會換底」的幕完全蓋上之後隱藏
