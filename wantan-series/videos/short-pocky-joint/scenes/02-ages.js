@@ -1,7 +1,7 @@
 // 幕 02｜幾歲開始？大標兩行，念到「7歲、5歲、3歲」時三顆浮標依序彈出（和長片、封面同一個樣式）。
 const AGES = [['7', 90, 430, -4], ['5', 560, 560, 3], ['3', 200, 740, -2]];
 WT.scene('02', {
-  enter: 'slide',
+  enter: 'cut',   // 念完「這讓我開始研究」直接切過來，不停頓（v4）
   visuals: ['大標：「狗狗關節保養」（黑）／「到底幾歲開始？」（橘）', '三顆白色浮標依序彈出：「7歲？」「5歲？」「3歲？」，上下錯開、微微傾斜'],
   mount: () => `<div class="h q2"><span class="ln"><span id="h21">狗狗關節保養</span></span><span class="ln"><span id="h22" class="o">到底幾歲開始？</span></span></div>` +
     AGES.map(([n, x, y, r]) => `<div class="vchip" id="a${n}" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><b>${n}</b>歲？</div>`).join(''),

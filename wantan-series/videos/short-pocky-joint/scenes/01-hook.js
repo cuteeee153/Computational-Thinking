@@ -9,7 +9,6 @@ WT.scene('01', {
   animate(S) {
     S.to('#h11', { yPercent: 0, duration: .5, ease: 'power4.out' }, S.start + .05, '一開始就冒出大字第一行');
     S.to('#h12', { yPercent: 0, duration: .5, ease: 'power4.out' }, S.word('慘叫', 0, -.15), '念到「慘叫」時第二行冒出');
-    S.sfx(S.word('慘叫', 0, -.1), 'whimper', '狗狗嗚咽聲', { gain: .7 });
     S.to('#p1', { opacity: 1, scale: 1, duration: .45, ease: 'back.out(2)' }, S.word('後腳'), '「後腳不敢踩地」標籤彈出');
     S.sfx(S.word('後腳'), 'pop', '標籤：「啵」');
   },
