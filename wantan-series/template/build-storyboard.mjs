@@ -24,7 +24,9 @@ for (const s of scenes) {
   await p.screenshot({ path: path.join(out, 'frames', s.id + '.jpg'), type: 'jpeg', quality: 86 });
 }
 await b.close();
-// 預覽短片：從成品影片切出每一幕
+// 預覽短片：從成品影片切出每一幕（最後一幕連同片尾影片一起切）
+const TJ = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'timing/timing.json'), 'utf8'));
+if (TJ.outro) scenes[scenes.length - 1].end = TJ.total - (TJ.outro.fade || 0) + TJ.outro.length;
 for (const s of scenes)
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(s.start), '-to', String(s.end), '-i', video,
     '-vf', 'scale=960:-2', '-c:v', 'libx264', '-crf', '27', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart',
