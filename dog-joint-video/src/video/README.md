@@ -1,6 +1,6 @@
 # 動畫原始檔
 
-## 用自然語言修改整支影片（分鏡修改板，0:00–5:56）
+## 用自然語言修改整支影片（分鏡修改板，0:00–5:53）
 
 分鏡修改板：https://claude.ai/artifact/CDtrVSLQYiUuPH9vPLkDDn
 
@@ -70,7 +70,7 @@ node build-music.mjs ../../video/music-0000-0556.wav
 # 旁白（順序要對）：place-part4.py（品種表，算出整段長度、寫 gaps.json 與 warp.json）→ place-part3.py（2:40 之後）
 #   → place-part5.py（真實畫面）→ place-part6.py（收尾）→ place-part0.py（開場痛點）→ place.py（0:00–2:40，含插入品種表的空白，補到 W(160)）；三段接起來，品種表那段從 W(112) 疊進空白 → narration-0000-0556.wav
 # 混音：旁白 ×1.12、音樂（已在旁白時自動降低）、音效 ×0.65，再 alimiter 0.89
-# 畫面：片頭 ＋ part0（開場痛點）＋ intro ＋ part2（到 W(112)）＋ part4（品種表）＋ part2（從 W(112.01)）＋ part3 ＋ part5（真實畫面、收尾）串起來，配 mix.wav → full-0000-0556.mp4
+# 畫面：片頭 ＋ part0（開場痛點）＋ intro ＋ part2（到 W(112)）＋ part4（品種表）＋ part2（從 W(112.01)）＋ part3 ＋ part5（真實畫面、收尾，到 W(365.6)）＋ 片尾（W(365.2) 起交叉淡入 0.4 秒）串起來，配 mix.wav → full-0000-0556.mp4
 ```
 
 ## 狗
@@ -120,7 +120,8 @@ Intro.scene({
 
 - 後面的幕可以把內容放進前面幕建立的容器（例如第 02 幕把文章 B 放進第 01 幕的 `#answers`）。
 - 旁白與動畫的對時：改 `timing/warp.json`，不用改各幕的秒數。
-- 頻道 logo：`brand/wantan-logo.svg`（使用者提供的原稿），左上角放在米色圓底上，深色段也看得清楚；樣式在兩份 core.css 的 `.logo`。
+- 頻道 logo（v24 起為定案版）：左上角用 `brand/wantan-logo-round.png`（圓形柴犬頭像）＋品牌字體 `brand/wantan-brand.ttf`，樣式在 `brand/corner-logo.css`（每頁在 core.css 之後載入）；深色幕由各幕 `L('#logo', { color: '#FFF6EC' })` 換成米白字。舊的 `brand/wantan-logo.svg` 不再使用。
+  換 logo 後要重截各段開頭墊的 `intro-last.png`、`part2-hole.png`、`part2-last.png`、`part3-last.png`（NOCAP=1），不然舊 logo 會從底下透出來。
 
 ### 預覽與輸出
 
@@ -218,9 +219,15 @@ part3/scenes/NN-*.js    幕 27–37
 
 ## 片頭（品牌動畫）
 
-`assets/bumper/wantan-reveal.mp4`（3.9 秒，含聲音）放在最前面，接開場痛點頁。長度設在 `narration/part0-anchors.json` 的 `bumper`；
+`assets/bumper/wantan-intro.mp4`（新 logo 定案版，3.0 秒，含自己的音樂與狗叫聲）放在最前面，接開場痛點頁。長度設在 `narration/part0-anchors.json` 的 `bumper`；
 `place-part0.py` 把它加進 `warp.json` 的 `lead`（＝片頭＋痛點頁）。背景音樂從痛點頁開始（`build-music.mjs` 的 `PRE`），片頭只有它自己的聲音。
-片頭音效收尾時（3.55 秒）疊兩聲狗吠「汪汪」：`build-bark.py` 合成（不用素材檔），混進片頭音軌時音量 0.55。
+（v23 以前用舊 logo 的 `wantan-reveal.mp4` 3.9 秒＋`build-bark.py` 合成的兩聲狗吠；v24 起不再疊狗吠。）
+
+## 片尾
+
+`assets/bumper/wantan-outro.mp4`（新 logo 定案版，6 秒，含自己的聲音；約 5 秒後畫面靜止，可放 YouTube 結束畫面）。
+幕 45 畫到設計時間 365.6，片尾從成片 W(365.2) 起交叉淡入 0.4 秒；背景音樂與音效長度到 W(365.6)，音樂最後 3.5 秒淡出。
+混音：旁白 ×1.12 ＋ 音樂 ＋ 音效 ×0.65 ＋ 片頭／片尾自己的聲音（×1），alimiter 0.89。
 
 ## 開場痛點頁（幕 00，影片最前面）
 

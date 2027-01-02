@@ -23,7 +23,7 @@ const PARTS = [
   { id: 'part2', page: 'part2.html', start: 45, end: 160 },
   { id: 'part3', page: 'part3.html', start: 160, end: 244.9 },
   { id: 'part4', page: 'part4.html', start: 245, end: 309.533 },
-  { id: 'part5', page: 'part5.html', start: 310, end: 368.5 },
+  { id: 'part5', page: 'part5.html', start: 310, end: 365.6 },
 ];
 // 分鏡板上的分組：照影片裡的順序（品種對照表 part4 插在幕 23 和 23b 之間）；設計時間範圍 → 標題
 const GROUPS = [
@@ -34,7 +34,7 @@ const GROUPS = [
   { id: 'part2b', title: '第一步（續）', start: 112.01, end: 160 },
   { id: 'part3', title: '第二步・第三步', start: 160, end: 244.9 },
   { id: 'footage', title: '真實畫面', start: 310, end: 351.5 },
-  { id: 'ending', title: '最後提醒・片尾', start: 351.5, end: 368.5 },
+  { id: 'ending', title: '最後提醒・片尾', start: 351.5, end: 365.6, outro: { at: 365.2, length: 6 } },
 ];
 const fmtM = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
@@ -70,9 +70,10 @@ for (const part of PARTS) {
 }
 await b.close();
 
-// 預覽短片：從成品影片切出每一幕
+// 預覽短片：從成品影片切出每一幕（有 outro 的幕：從 outro.at 起接片尾影片 outro.length 秒，一起切進去）
+const endOf = s => s.outro ? W(s.outro.at) + s.outro.length : W(s.end);
 for (const s of scenes)
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(W(s.start)), '-to', String(W(s.end)), '-i', video,
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(W(s.start)), '-to', String(endOf(s)), '-i', video,
     '-vf', 'scale=960:-2', '-c:v', 'libx264', '-crf', '27', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart',
     path.join(out, 'clips', s.id + '.mp4')]);
 
@@ -81,12 +82,12 @@ const data = {
   version: (prev?.version || 0) + 1,
   updatedAt: new Date().toISOString(),
   note,
-  parts: GROUPS.map(({ id, title, start, end }) => ({ id, label: `${fmtM(W(start))}–${fmtM(W(end))}　${title}`, start: W(start), end: W(end) })),
+  parts: GROUPS.map(({ id, title, start, end, outro }) => ({ id, label: `${fmtM(W(start))}–${fmtM(endOf({ end, outro }))}　${title}`, start: W(start), end: endOf({ end, outro }) })),
   // 分鏡板上顯示的秒數一律是成片時間（動畫、音效說明開頭的「X 秒」也換算）
-  scenes: scenes.map(({ id, title, start, end, visuals, motions, sfx = [], file, part }) => {
+  scenes: scenes.map(({ id, title, start, end, outro, visuals, motions, sfx = [], file, part }) => {
     const narr = (NARR.scenes[id] || []);
     return {
-      id, title, start: +W(start).toFixed(2), end: +W(end).toFixed(2), file, part: groupOf({ start }), visuals,
+      id, title, start: +W(start).toFixed(2), end: +endOf({ end, outro }).toFixed(2), file, part: groupOf({ start }), visuals,
       motions: motions.map(m => m.replace(/^([\d.]+) 秒/, (_, t) => `${W(+t).toFixed(1)} 秒`)),
       sfx: sfx.map(([t, kind, label]) => `${W(t).toFixed(1)} 秒｜${label}`),
       narration: narr.map(n => n[2]).join(''), narrationTimes: narr,
