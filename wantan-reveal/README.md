@@ -3,8 +3,8 @@
 - `index.html`: the live, scrubbable animation (open in a browser). Space plays or pauses, ←/→ steps one frame, and there's a 0.25× slow-mo toggle.
 - `wantan-reveal.mp4`: 1920×1080, 60 fps render (3 s reveal + ~0.9 s hold), with sound.
 - `intro.html` / `wantan-intro.mp4`: current 3 s intro with the crayon shiba logo on the orange gradient (1080p60, with sound). The dog is drawn in the centre, the detective hat drops and squashes it, it waves and moves left to reveal 汪探 / WANTAN / the slogan, then its ears twitch. Capture with `intro.html?capture` + `window.__render(t)`.
-- `wantan-intro-detective.mp4`: same picture, playful pizzicato and woodwind score.
-- Intro audio: original scores played on the VSCO 2 Community Edition recordings (CC0). The bark is a real recording, "Dog Barks.wav" by UnderlinedDesigns (freesound.org/s/191687, CC0), taken from the ESC-50 dataset.
+- `wantan-intro-bark2.mp4`: same picture and music with a higher, smaller bark.
+- Intro audio: an original pizzicato and woodwind score played on the VSCO 2 Community Edition recordings (CC0). The barks are real recordings, both CC0, taken from the ESC-50 dataset: "one bark of a poodle dog" by fabiopx (freesound.org/s/170015, main version) and "Buddy Bark.wav" by InDaHouse20 (freesound.org/s/114587, bark2).
 - The intro's gradient swirls and settles into the still end frame.
 - `outro.html` / `wantan-outro.mp4`: 6 s end card. The logo draws on, then the slogan, then a paw cursor taps 訂閱 and 開啟小鈴鐺 (the bell rings).
 
