@@ -3,7 +3,7 @@ const SLOGAN = ['狗狗健康研究與權威指引，', '白話整理給你聽�
 WT.scene('06', {
   enter: 'fade',
   visuals: ['米色畫面中間：大大的頻道 logo', '「汪探｜WanTan」', `橘色 slogan 兩行：「${SLOGAN.join('')}」`],
-  mount: () => `<div class="brand6"><i id="lg6"><img src="brand/wantan-logo.svg" alt=""></i><b id="nm6">汪探<span class="sep">｜</span>WanTan</b><div class="sl" id="sl6">${SLOGAN.join('<br>')}</div></div>`,
+  mount: () => `<div class="brand6"><i id="lg6"><img src="brand/wantan-logo-round.png" alt=""></i><b id="nm6">汪探<span class="sep">｜</span>WanTan</b><div class="sl" id="sl6">${SLOGAN.join('<br>')}</div></div>`,
   init() { gsap.set('#lg6', { scale: .6, opacity: 0 }); gsap.set(['#nm6', '#sl6'], { opacity: 0, y: 24 }); },
   animate(S) {
     S.to(['#logo', '#capband'], { opacity: 0, duration: .3 }, S.start);   // 品牌幕：左上頻道名稱和字幕帶淡出

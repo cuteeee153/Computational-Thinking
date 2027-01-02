@@ -111,7 +111,7 @@
     const cues = [], board = [];
     // 頻道名稱（系列固定，左上角）
     const chrome = document.createElement('div'); chrome.id = 'chrome';
-    chrome.innerHTML = `<div class="logo" id="logo"><i><img src="brand/wantan-logo.svg" alt=""></i>汪探<span class="sep">｜</span>WanTan</div>`;
+    chrome.innerHTML = `<div class="logo" id="logo"><i><img src="brand/wantan-logo-round.png" alt=""></i>汪探<span class="sep">｜</span>WanTan</div>`;
     stage.appendChild(chrome);
 
     // 1. 每一幕一個 <section>，依順序疊上去；還沒有檔案的幕用草稿卡

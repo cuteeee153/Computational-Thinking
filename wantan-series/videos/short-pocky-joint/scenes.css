@@ -6,8 +6,8 @@
 html,body{width:1080px;height:1920px;background:#17110D}
 #stage{width:1080px;height:1920px;background:#17110D}
 .scene{inset:auto;left:0;top:285px;width:1080px;height:1110px;overflow:hidden;background:radial-gradient(800px 700px at 70% 15%,#FCF7F0 0,transparent 70%),var(--bg)}
-.logo{left:36px;top:305px;font-size:26px;gap:10px;padding:6px 20px 6px 6px;border-radius:999px;background:rgba(255,246,234,.94);box-shadow:0 10px 30px -14px rgba(35,27,21,.45)}
-.logo i{width:50px;height:50px}.logo i img{width:42px}
+.logo{left:36px;top:305px;font-size:28px;gap:12px;padding:6px 22px 6px 6px;border-radius:999px;background:rgba(255,246,234,.94);box-shadow:0 10px 30px -14px rgba(35,27,21,.45)}
+.logo i{width:56px;height:56px}
 /* 字幕帶 */
 #capband{position:absolute;left:0;top:1395px;width:1080px;height:240px;background:#231B15;border-top:8px solid var(--or-b);z-index:58}
 #caption{left:50%;top:1519px;bottom:auto;transform:translate(-50%,-50%);background:none;padding:0;font-size:60px;font-weight:900;letter-spacing:.02em;color:#FFF8EF;z-index:60}
@@ -59,8 +59,8 @@ html,body{width:1080px;height:1920px;background:#17110D}
 
 /* 幕 06：品牌 logo＋slogan */
 .brand6{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
-.brand6 i{width:270px;height:270px;border-radius:50%;background:#FFF6EA;box-shadow:0 0 0 2px rgba(107,74,42,.14),0 50px 90px -40px rgba(107,74,42,.5);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.brand6 i img{width:226px;height:auto;margin-top:8px}
-.brand6 b{font-size:92px;font-weight:900;letter-spacing:-.03em}
-.brand6 b .sep{font-weight:400;opacity:.4;margin:0 -.1em}
+.brand6 i{width:270px;height:270px;border-radius:50%;background:#FDFBF7;box-shadow:0 0 0 2px rgba(107,74,42,.14),0 50px 90px -40px rgba(107,74,42,.5);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.brand6 i img{width:100%;height:100%;margin:0}
+.brand6 b{font-family:WTBrand;font-size:96px;font-weight:900;letter-spacing:0}
+.brand6 b .sep{font-weight:400;opacity:.4;margin:0 -.3em}
 .brand6 .sl{font-size:50px;font-weight:700;color:var(--or);letter-spacing:.02em;text-align:center;line-height:1.45}
