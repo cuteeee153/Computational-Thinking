@@ -15,7 +15,7 @@ Intro.scene({
   ],
   mount: [
     { into: '#chrome', html: `
-      <div class="logo" id="logo"><i><img src="brand/wantan-logo.svg" alt=""></i>汪探<span class="sep">｜</span>WanTan</div>` },
+      <div class="logo" id="logo"><i><img src="brand/wantan-logo-round.png" alt=""></i>汪探<span class="sep">｜</span>WanTan</div>` },
     { into: '#A-bg', html: `<div class="bigchip" id="c7" style="left:190px;top:300px"><b>7</b>歲？</div>` },
     { into: '#A-card', html: `
       <div class="card abs" id="chat" style="left:1110px;top:150px;width:740px;height:780px">

@@ -23,7 +23,7 @@ Intro.scene({
     [251.68, "pop-card", "表格第 4 列浮上：「啵」", { pitch: 1.34 }],
   ],
   mount: [
-    { into: '#chrome', html: `<div class="logo" id="logo"><i><img src="brand/wantan-logo.svg" alt=""></i>汪探<span class="sep">｜</span>WanTan</div>` },
+    { into: '#chrome', html: `<div class="logo" id="logo"><i><img src="brand/wantan-logo-round.png" alt=""></i>汪探<span class="sep">｜</span>WanTan</div>` },
     { into: '#S7-text', html: `
       <div class="abs" style="left:72px;top:140px"><div class="eyebrow" id="e7" data-text="風險因子 01 ／ 特定的好發品種"></div></div>
       <div class="src lt" id="src7">SOURCE ／ AAHA《Mobility Matters》</div>

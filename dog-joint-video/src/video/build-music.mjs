@@ -23,7 +23,7 @@ const PRE = W0(400), W = t => W0(t) - PRE;
 const here = path.dirname(new URL(import.meta.url).pathname);
 const out = process.argv[2];
 if (!out) { console.error('用法：node build-music.mjs <輸出.wav>'); process.exit(1); }
-const SR = 48000, LEN = Math.ceil(W(368.5) * 100) / 100;   // 不含片頭
+const SR = 48000, LEN = Math.ceil(W(365.6) * 100) / 100;   // 不含片頭；365.2 起交叉淡入片尾影片（片尾有自己的音樂）
 // 小節長度：讓 0:45（深色段）轉場剛好落在小節線上，速度維持在 98 BPM 左右
 const DARK_BAR = Math.round(W(45) / 2.45), BAR = W(45) / DARK_BAR, BEAT = BAR / 4, E8 = BEAT / 2, SWING = .04;
 // 段落切換（成片時間 → 小節）：鉤子段結束、深色段開始、第一步開始、最後一個和弦
@@ -167,7 +167,7 @@ for (const [a0, b0] of NARR.captions) for (let a = a0 - PRE, b = b0 - PRE, i = M
 let g = 1;
 for (let i = 0; i < L.length; i++) {
   g += (duck[i] - g) * .00012;                       // 約 0.2 秒平滑
-  const t = i / SR, fade = Math.min(1, t / 1.2) * Math.min(1, (LEN - t) / 4.5);
+  const t = i / SR, fade = Math.min(1, t / 1.2) * Math.min(1, (LEN - t) / 3.5);
   L[i] = Math.tanh(L[i] * g * fade * 1.4) * .62; R[i] = Math.tanh(R[i] * g * fade * 1.4) * .62;   // .62：背景音量（v13 調大約 3 dB）
 }
 

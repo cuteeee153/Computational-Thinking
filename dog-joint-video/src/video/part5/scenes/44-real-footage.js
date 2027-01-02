@@ -27,7 +27,7 @@ Intro.scene({
     [334.66, "pop", "下一集預告出現：「啵」"],
   ],
   mount: [
-    { into: '#chrome', html: `<div class="logo" id="logo"><i><img src="brand/wantan-logo.svg" alt=""></i>汪探<span class="sep">｜</span>WanTan</div>` },
+    { into: '#chrome', html: `<div class="logo" id="logo"><i><img src="brand/wantan-logo-round.png" alt=""></i>汪探<span class="sep">｜</span>WanTan</div>` },
     { into: '#S8', html: `
       <div class="vframe">真實影片</div>
       <div class="abs" style="left:72px;top:140px"><div class="eyebrow" id="e8" data-text="真實案例 ／ 我家的狗狗"></div></div>

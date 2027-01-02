@@ -1,0 +1,7 @@
+/* 左上角小 logo「汪探｜WanTan」定案版（來源：wantan-reveal/corner-logo/）。
+   每頁在 core.css 之後載入，蓋掉舊的 .logo 樣式。深色幕的文字顏色照舊由各幕的 L('#logo', { color }) 切換（米白 #FFF6EC）。 */
+@font-face{font-family:WTBrand;font-weight:900;src:url(wantan-brand.ttf)}
+#logo{left:68px;top:33px;font-family:WTBrand;font-weight:900;font-size:33px;letter-spacing:0;gap:15px}
+#logo i{width:76px;height:76px;background:#FDFBF7;box-shadow:0 0 0 1.5px rgba(107,74,42,.16)}
+#logo i img{width:100%;height:100%;margin:0}
+#logo .sep{margin:0 -.3em;font-weight:400}

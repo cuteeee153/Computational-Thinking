@@ -21,7 +21,7 @@ Intro.scene({
     [416.1, "whoosh", "淡出：「咻」", { gain: 0.6 }],
   ],
   mount: [
-    { into: '#chrome', html: `<div class="logo" id="logo"><i><img src="brand/wantan-logo.svg" alt=""></i>汪探<span class="sep">｜</span>WanTan</div>` },
+    { into: '#chrome', html: `<div class="logo" id="logo"><i><img src="brand/wantan-logo-round.png" alt=""></i>汪探<span class="sep">｜</span>WanTan</div>` },
     { into: '#P0', html: `
       <div class="h abs" style="left:72px;top:170px;font-size:100px" id="h0"><span class="ln"><span id="h01">想照顧好狗狗的關節，</span></span><span class="ln"><span id="h02" class="o">你是不是也有這些困擾？</span></span></div>
       ${PAINS.map((p, k) => `<div class="pain card" id="pn${k}" style="left:${72 + k * 608}px"><div class="num">0${k + 1}</div><div class="ic" id="pni${k}"></div><b>${p.b}</b><span>${p.s}</span></div>`).join('')}` },

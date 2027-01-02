@@ -5,8 +5,13 @@
  "lead": 0.8,
  "tail": 1.6,
  "bumper": {
-  "file": "src/video/assets/bumper/wantan-reveal.mp4",
-  "length": 3.9,
-  "note": "片頭（品牌動畫，含聲音）放在開場痛點頁之前；成片時間 0～length。lead＝片頭長度＋痛點頁長度"
+  "file": "src/video/assets/bumper/wantan-intro.mp4",
+  "length": 3.0,
+  "note": "片頭（新 logo 定案版，來源 wantan-reveal/wantan-intro.mp4，含自己的狗叫聲與音樂，不再另外疊狗吠）放在開場痛點頁之前；成片時間 0～length。lead＝片頭長度＋痛點頁長度"
+ },
+ "outro": {
+  "file": "src/video/assets/bumper/wantan-outro.mp4",
+  "length": 6.0,
+  "note": "片尾（新 logo 定案版，來源 wantan-reveal/wantan-outro.mp4，含自己的聲音）接在幕 45 最後一行之後，取代原本的 logo 停格；背景音樂在片尾前淡出"
  }
 }

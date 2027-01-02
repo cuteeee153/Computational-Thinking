@@ -19,7 +19,7 @@ Intro.scene({
   ],
   mount: [
     { into: '#chrome', html: `
-      <div class="logo" id="logo"><i><img src="brand/wantan-logo.svg" alt=""></i>汪探<span class="sep">｜</span>WanTan</div>` },
+      <div class="logo" id="logo"><i><img src="brand/wantan-logo-round.png" alt=""></i>汪探<span class="sep">｜</span>WanTan</div>` },
     { into: '#S5-text', html: `
       ${stepsHTML('ov2', 2)}
       <div class="abs" style="left:72px;top:140px"><div class="eyebrow" id="e5" data-text="05 ／ 判斷第二步"></div></div>
