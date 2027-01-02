@@ -114,6 +114,8 @@ function dogParts(t){
 
 function render(t){
  t=cl(t,0,DUR);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;flow(t);g.lineCap=g.lineJoin='round';
+ /* whole lockup scaled about the centre; the background keeps its size */
+ const Z=.8;g.setTransform(Z,0,0,Z,960*(1-Z),540*(1-Z));
  /* name + slogan: behind the dog, so it uncovers them as it walks off */
  [[T.wang,0],[T.tan,1]].forEach(([b,i])=>{const q=RECT.cn.g[i],k=P(t,b-15,b+215);if(k<=0)return;const o=outB(k,2.9);sprite('cn',q[0],q[1],k<1?{s:mix(.25,1,o),r:(1-o)*(i?.14:-.18),x:(1-outC(k))*-110}:{})});
  RECT.en.g.forEach((q,i)=>{const b=T.en+i*26,k=P(t,b,b+150);if(k<=0)return;const x1=Math.min(q[1],RECT.en.clip.x+RECT.en.clip.width);sprite('en',q[0],x1,k>=1?{}:{s:mix(.3,1,outB(k,2.6)),y:(1-outC(k))*-26,al:cl(k*4)})});
